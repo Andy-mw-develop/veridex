@@ -1,0 +1,18 @@
+# Entorno virtual del entrenamiento
+.venv/
+
+# Fotos y etiquetas (pesan mucho; compartirlas por Drive/Roboflow/CVAT)
+datos/crudos/*
+!datos/crudos/.gitkeep
+datos/dataset/
+
+# Resultados de entrenamiento y pesos
+runs/
+modelos/*
+!modelos/.gitkeep
+*.pt
+*.onnx
+
+# Excepción: el modelo activo sí va en el repo para que el backend funcione al clonar (~19 MB)
+!modelos/actual.pt
+!modelos/actual.json

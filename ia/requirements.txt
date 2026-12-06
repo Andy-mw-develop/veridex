@@ -1,0 +1,3 @@
+# Entorno de entrenamiento (separado del backend: instala PyTorch, ~3 GB)
+# python -m venv ia/.venv && ia/.venv/bin/pip install -r ia/requirements.txt
+ultralytics>=8.3,<9

@@ -1,0 +1,49 @@
+# Veridex: base de datos + backend
+# (la app Flutter no va en Docker: se instala en el celular)
+# Uso (desde la carpeta docker/ del repo):  docker compose up -d --build
+name: veridex
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: veridex
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      # 5433 para no chocar con el PostgreSQL local (5432)
+      - "5433:5432"
+    volumes:
+      - veridex_pgdata:/var/lib/postgresql
+      # Solo se ejecuta la primera vez (volumen vacío): carga la copia de la base local
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d veridex"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/veridex
+      VERIDEX_SECRET_KEY: ${VERIDEX_SECRET_KEY}
+      VERIDEX_UPLOADS: /app/backend/uploads
+    ports:
+      - "5000:5000"
+    volumes:
+      # Fotos de las inspecciones: se conservan aunque se reconstruya el contenedor
+      - veridex_uploads:/app/backend/uploads
+      # Modelo de IA activo (ia/modelos/actual.pt): al entrenar uno nuevo basta con reiniciar el backend
+      - ../ia/modelos:/app/ia/modelos:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  veridex_pgdata:
+  veridex_uploads:

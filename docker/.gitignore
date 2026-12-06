@@ -1,0 +1,6 @@
+# El repo es privado: .env y la copia de la base (initdb/01_veridex.sql) SÍ se suben,
+# para que al clonar todo funcione sin pedir archivos.
+# Si el repo vuelve a ser público, hay que sacarlos del repo y cambiar las contraseñas.
+
+# Respaldos sueltos de la base (no se usan para levantar el proyecto)
+initdb/*.dump

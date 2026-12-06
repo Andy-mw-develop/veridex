@@ -1,0 +1,6 @@
+# Caché de Python (se regenera sola al ejecutar el backend)
+__pycache__/
+*.pyc
+
+# Fotos de las inspecciones (datos, no código)
+uploads/

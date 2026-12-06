@@ -1,0 +1,47 @@
+{
+  "_comentario": "Fuente única de las clases del modelo. El 'id' es el índice de la clase en las etiquetas YOLO (no cambiarlo después de etiquetar). 'tipo_defecto_id' es el id en la tabla tipos_defecto. Las clases con \"es_defecto\": false (producto) no son defectos y no van a tipos_defecto.",
+  "clases": [
+    {
+      "id": 0,
+      "nombre": "etiqueta_rota",
+      "nombre_mostrar": "Etiqueta rota",
+      "descripcion": "Etiqueta rasgada, despegada, arrugada o incompleta",
+      "severidad": "media",
+      "confianza_minima": 0.25,
+      "tipo_defecto_id": 1
+    },
+    {
+      "id": 1,
+      "nombre": "abolladura",
+      "nombre_mostrar": "Abolladura",
+      "descripcion": "Hundimiento o deformación visible del empaque",
+      "severidad": "media",
+      "tipo_defecto_id": 2
+    },
+    {
+      "id": 2,
+      "nombre": "color_incorrecto",
+      "nombre_mostrar": "Color incorrecto",
+      "descripcion": "Impresión o producto con color distinto al estándar (desteñido, manchado, tono equivocado)",
+      "severidad": "media",
+      "tipo_defecto_id": 3
+    },
+    {
+      "id": 3,
+      "nombre": "fuga",
+      "nombre_mostrar": "Fuga",
+      "descripcion": "Producto derramado, goteo o sello abierto",
+      "severidad": "alta",
+      "confianza_minima": 0.3,
+      "tipo_defecto_id": 4
+    },
+    {
+      "id": 4,
+      "nombre": "producto",
+      "nombre_mostrar": "Producto",
+      "descripcion": "Envase completo. No es un defecto: sirve para comprobar que en la foto hay un producto",
+      "es_defecto": false,
+      "confianza_minima": 0.35
+    }
+  ]
+}

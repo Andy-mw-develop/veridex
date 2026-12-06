@@ -1,0 +1,5 @@
+﻿# Contraseñas y claves: nunca subir (usa docker/.env.ejemplo como plantilla)
+.env
+**/.env
+!**/.env.ejemplo
+

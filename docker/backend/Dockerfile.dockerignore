@@ -1,0 +1,8 @@
+# Solo se envía a Docker lo que el backend necesita
+*
+!backend/
+!ia/config/
+backend/cajita/
+backend/uploads/
+**/__pycache__/
+**/*.pyc

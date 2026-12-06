@@ -1,0 +1,19 @@
+{
+  "_comentario": "Reglas para pasar de defectos detectados a categoría de calidad (nivel 1/2/3 de la tabla categorias_calidad). Ajustar con el equipo de calidad de la empresa.",
+  "confianza_minima": 0.5,
+  "max_defectos_media_para_segunda": 1,
+  "max_defectos_mismo_tipo_para_segunda": 2,
+  "categorias": {
+    "1": "Primera calidad",
+    "2": "Segunda calidad",
+    "3": "Tercera calidad"
+  },
+  "reglas": [
+    "confianza_minima aplica a las clases que no definen la suya en clases.json (campo confianza_minima)",
+    "Sin defectos con confianza >= confianza_minima -> nivel 1 (Primera)",
+    "Algún defecto de severidad 'alta' -> nivel 3 (Tercera)",
+    "Defectos de severidad 'media': hasta max_defectos_media_para_segunda tipos distintos -> nivel 2 (Segunda); más -> nivel 3 (Tercera). Con 1, dos daños distintos (p. ej. abolladura + etiqueta rota) ya son Tercera",
+    "Se cuentan tipos de defecto, no cajas: una etiqueta rota en dos partes de la foto es un solo defecto",
+    "Excepción: más de max_defectos_mismo_tipo_para_segunda daños separados de un mismo tipo 'media' (p. ej. 3 abolladuras) -> nivel 3 (Tercera); las cajas que se tocan cuentan como un solo daño"
+  ]
+}
